@@ -1,0 +1,452 @@
+---
+const links = [
+	{ label: 'Home', id: 'home', type: 'jsx', icon: '⚛' },
+	{ label: 'About', id: 'about', type: 'md', icon: '◊' },
+	{ label: 'Resume', id: 'resume', type: 'jsx', icon: '⚛' },
+	{ label: 'Project', id: 'project', type: 'jsx', icon: '⚛' },
+	{ label: 'Artwork', id: 'artwork', type: 'md', icon: '◊' },
+	{ label: 'Write-up', id: 'write-up', type: 'md', icon: '◊' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#fafafa" />
+		<title>Portfolio</title>
+	</head>
+	<body>
+		<button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M4 6h16M4 12h16M4 18h16" />
+			</svg>
+			<span class="sr-only">Open navigation</span>
+		</button>
+		<div class="navigation-scrim" data-close-menu></div>
+
+		<aside class="sidebar" id="site-navigation" aria-label="Portfolio navigation">
+			<a class="brand" href="#home" aria-label="Portfolio home">
+				<span class="brand__avatar" aria-hidden="true">P.</span>
+				<span class="brand__copy">
+					<strong>PORTFOLIO</strong>
+					<small>PERSONAL INDEX</small>
+				</span>
+			</a>
+
+			<div class="explorer">
+				<div class="explorer__header" aria-hidden="true">
+					<span class="window-dots">
+						<i></i>
+						<i></i>
+						<i></i>
+					</span>
+					<span>explorer</span>
+				</div>
+				<nav aria-label="Main navigation">
+					<ul class="nav-list">
+						{links.map((link, index) => (
+							<li>
+								<a
+									class:list={['nav-link', { 'is-active': index === 0 }]}
+									href={`#${link.id}`}
+									aria-current={index === 0 ? 'page' : undefined}
+								>
+									<span class="file-caret" aria-hidden="true"></span>
+									<span class:list={['file-icon', `file-icon--${link.type}`]} aria-hidden="true">
+										{link.icon}
+									</span>
+									<span>{link.label}</span>
+									<span class="active-dot" aria-hidden="true"></span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+			</div>
+
+			<div class="sidebar-footer">
+				<span class="sidebar-footer__dot" aria-hidden="true"></span>
+				<span>DESIGN · IDEAS · STORIES</span>
+			</div>
+		</aside>
+
+		<main class="page" id="main-content" aria-label="Portfolio content">
+			{links.map((link) => (
+				<section class="blank-section" id={link.id} aria-label={`${link.label} section`}></section>
+			))}
+		</main>
+
+		<script>
+			const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+			const sidebar = document.querySelector<HTMLElement>('.sidebar');
+			const scrim = document.querySelector<HTMLElement>('.navigation-scrim');
+			const navLinks = document.querySelectorAll<HTMLAnchorElement>('.nav-link');
+
+			function setMenuOpen(isOpen: boolean) {
+				toggle?.setAttribute('aria-expanded', String(isOpen));
+				toggle?.querySelector('.sr-only')?.replaceChildren(
+					document.createTextNode(isOpen ? 'Close navigation' : 'Open navigation'),
+				);
+				sidebar?.classList.toggle('is-open', isOpen);
+				scrim?.classList.toggle('is-visible', isOpen);
+				document.body.classList.toggle('menu-open', isOpen);
+			}
+
+			toggle?.addEventListener('click', () => {
+				setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true');
+			});
+			scrim?.addEventListener('click', () => setMenuOpen(false));
+			navLinks.forEach((link) => {
+				link.addEventListener('click', () => {
+					navLinks.forEach((item) => {
+						item.classList.remove('is-active');
+						item.removeAttribute('aria-current');
+					});
+					link.classList.add('is-active');
+					link.setAttribute('aria-current', 'page');
+					setMenuOpen(false);
+				});
+			});
+			document.addEventListener('keydown', (event) => {
+				if (event.key === 'Escape') setMenuOpen(false);
+			});
+		</script>
+	</body>
+</html>
+
+<style>
+	:global(*) {
+		box-sizing: border-box;
+	}
+
+	:global(html) {
+		scroll-behavior: smooth;
+		scrollbar-color: #c4b5fd #fafafa;
+	}
+
+	:global(body) {
+		margin: 0;
+		background:
+			radial-gradient(ellipse at 30% 20%, rgb(99 102 241 / 6%), transparent 50%),
+			radial-gradient(ellipse at 70% 80%, rgb(244 114 182 / 5%), transparent 50%),
+			#fafafa;
+		color: #27272a;
+		font-family: Arial, Helvetica, sans-serif;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	:global(body.menu-open) {
+		overflow: hidden;
+	}
+
+	.sidebar {
+		position: fixed;
+		z-index: 5;
+		inset: 0 auto 0 0;
+		display: flex;
+		width: 352px;
+		flex-direction: column;
+		padding: 17px 16px;
+		overflow-y: auto;
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 13px;
+		margin: 0 0 17px 4px;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.brand__avatar {
+		position: relative;
+		display: grid;
+		width: 44px;
+		height: 44px;
+		flex: 0 0 44px;
+		place-items: center;
+		border: 2px solid #fff;
+		border-radius: 50%;
+		background: linear-gradient(140deg, #818cf8, #c084fc 58%, #f9a8d4);
+		box-shadow: 0 2px 12px rgb(0 0 0 / 10%), 0 0 0 1px rgb(0 0 0 / 4%);
+		color: #fff;
+		font-size: 15px;
+		font-weight: 700;
+	}
+
+	.brand__copy {
+		display: grid;
+		gap: 4px;
+		line-height: 1.15;
+	}
+
+	.brand__copy strong {
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.brand__copy small {
+		color: #a1a1aa;
+		font-family: 'Courier New', monospace;
+		font-size: 10px;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+
+	.explorer {
+		padding: 11px 10px 12px;
+		border: 1px solid #e4e4e7;
+		border-radius: 10px;
+		background: rgb(255 255 255 / 82%);
+		box-shadow: 0 4px 24px -8px rgb(0 0 0 / 8%);
+		backdrop-filter: blur(8px);
+	}
+
+	.explorer__header {
+		display: flex;
+		align-items: center;
+		gap: 9px;
+		margin-bottom: 6px;
+		padding: 0 2px 9px;
+		border-bottom: 1px solid rgb(228 228 231 / 70%);
+		color: #71717a;
+		font-family: 'Courier New', monospace;
+		font-size: 12px;
+	}
+
+	.window-dots {
+		display: inline-flex;
+		gap: 5px;
+	}
+
+	.window-dots i {
+		width: 9px;
+		height: 9px;
+		border-radius: 50%;
+		background: #f87171;
+	}
+
+	.window-dots i:nth-child(2) {
+		background: #fbbf24;
+	}
+
+	.window-dots i:nth-child(3) {
+		background: #4ade80;
+	}
+
+	.nav-list {
+		display: grid;
+		gap: 2px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.nav-link {
+		position: relative;
+		display: flex;
+		min-height: 34px;
+		align-items: center;
+		gap: 8px;
+		padding: 4px 8px;
+		border-radius: 5px;
+		color: #71717a;
+		font-family: 'Courier New', monospace;
+		font-size: 13px;
+		text-decoration: none;
+		transition:
+			background-color 180ms ease,
+			color 180ms ease;
+	}
+
+	.nav-link:hover,
+	.nav-link:focus-visible {
+		background: #f4f4f5;
+		color: #27272a;
+		outline: none;
+	}
+
+	.nav-link.is-active {
+		background: #f4f4f5;
+		color: #18181b;
+	}
+
+	.file-caret {
+		width: 6px;
+		height: 6px;
+		flex: 0 0 6px;
+		border-top: 1px solid #a1a1aa;
+		border-right: 1px solid #a1a1aa;
+		opacity: 0;
+		transform: rotate(45deg);
+	}
+
+	.nav-link:hover .file-caret,
+	.nav-link.is-active .file-caret {
+		opacity: 1;
+	}
+
+	.file-icon {
+		display: inline-flex;
+		width: 19px;
+		height: 20px;
+		flex: 0 0 19px;
+		align-items: center;
+		justify-content: center;
+		font-family: Arial, Helvetica, sans-serif;
+		font-size: 14px;
+		line-height: 1;
+		opacity: 0.78;
+		transition:
+			opacity 180ms ease,
+			transform 180ms ease;
+	}
+
+	.file-icon--jsx {
+		color: #38bdf8;
+	}
+
+	.file-icon--md {
+		color: #a1a1aa;
+	}
+
+	.nav-link:hover .file-icon,
+	.nav-link.is-active .file-icon {
+		opacity: 1;
+		transform: scale(1.08);
+	}
+
+	.active-dot {
+		width: 6px;
+		height: 6px;
+		margin-left: auto;
+		border-radius: 50%;
+		background: #6366f1;
+		opacity: 0;
+		transform: scale(0.5);
+		transition:
+			opacity 180ms ease,
+			transform 180ms ease;
+	}
+
+	.nav-link:hover .active-dot,
+	.nav-link.is-active .active-dot {
+		opacity: 1;
+		transform: scale(1);
+	}
+
+	.sidebar-footer {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-top: auto;
+		padding: 14px 5px 2px;
+		color: #a1a1aa;
+		font-size: 10px;
+		letter-spacing: 0.08em;
+	}
+
+	.sidebar-footer__dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: #818cf8;
+	}
+
+	.page {
+		min-height: 100vh;
+		margin-left: 352px;
+	}
+
+	.blank-section {
+		min-height: 100vh;
+		scroll-margin-top: 0;
+	}
+
+	.menu-toggle,
+	.navigation-scrim {
+		display: none;
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		clip-path: inset(50%);
+	}
+
+	@media (max-width: 1023px) {
+		.sidebar {
+			inset: 0 0 0 auto;
+			width: min(352px, 85vw);
+			padding-top: 62px;
+			background: #fafafa;
+			box-shadow: -18px 0 45px rgb(24 24 27 / 9%);
+			transform: translateX(105%);
+			transition: transform 220ms ease;
+		}
+
+		.sidebar.is-open {
+			transform: translateX(0);
+		}
+
+		.menu-toggle {
+			position: fixed;
+			z-index: 7;
+			top: 12px;
+			right: 12px;
+			display: inline-flex;
+			width: 44px;
+			height: 44px;
+			align-items: center;
+			justify-content: center;
+			border: 1px solid rgb(228 228 231 / 80%);
+			border-radius: 50%;
+			background: rgb(255 255 255 / 90%);
+			box-shadow: 0 2px 10px rgb(0 0 0 / 8%);
+			color: #52525b;
+			cursor: pointer;
+			backdrop-filter: blur(8px);
+		}
+
+		.menu-toggle svg {
+			width: 19px;
+			height: 19px;
+			fill: none;
+			stroke: currentColor;
+			stroke-linecap: round;
+			stroke-width: 1.8;
+		}
+
+		.navigation-scrim.is-visible {
+			position: fixed;
+			z-index: 4;
+			inset: 0;
+			display: block;
+			background: rgb(0 0 0 / 40%);
+			backdrop-filter: blur(3px);
+		}
+
+		.page {
+			margin-left: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html) {
+			scroll-behavior: auto;
+		}
+
+		* {
+			transition-duration: 0.01ms !important;
+		}
+	}
+</style>
