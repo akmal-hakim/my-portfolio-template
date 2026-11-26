@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Space Universe — Serene Cosmic Scene</title>
+  <style>
+    /* ==========================================================================
+       ROOT DESIGN TOKENS & COSMIC ANIMATION CONTROLS
+       ========================================================================== */
+    :root {
+      --speed: 1.6;            /* Global animation duration multiplier (higher = slower) */
+      --nebula-opacity: 0.9;   /* Ethereal cosmic dust cloud intensity */
+      --star-twinkle: 1;       /* Star shimmer intensity */
+      --bg-void: #020510;      /* Seamless deep midnight void background */
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-void);
+      overflow: hidden;
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-void);
+      overflow: hidden;
+    }
+
+    /* Proportional scaling on mobile & tablet, full bleed on wide desktop */
+    .stage svg {
+      width: 100%;
+      height: auto;
+      max-width: 100vw;
+      max-height: 100dvh;
+      aspect-ratio: 1000 / 620;
+      display: block;
+    }
+
+    @media (min-aspect-ratio: 1000 / 620) {
+      .stage svg {
+        width: 100vw;
+        height: 100dvh;
+        max-height: none;
+      }
+    }
+
+    /* ==========================================================================
+       GPU-ACCELERATED TRANSFORM HELPERS
+       ========================================================================== */
+    .star, .nebula-cloud, .galaxy-core, .planet-float, .moon-orbit,
+    .shoot-1, .shoot-2, .comet-drift, .milkyway-dust {
+      transform-box: fill-box;
+      will-change: transform, opacity;
+    }
+
+    /* ==========================================================================
+       STARFIELD TWINKLE & COSMIC BREATHING ANIMATIONS
+       ========================================================================== */
+    .star {
+      transform-origin: center;
+      animation: starTwinkle calc(4.5s * var(--speed)) ease-in-out infinite;
+    }
+    @keyframes starTwinkle {
+      0%, 100% {
+        opacity: var(--s-min, 0.32);
+        transform: scale(0.92);
+      }
+      50% {
+        opacity: calc(var(--s-max, 0.98) * var(--star-twinkle));
+        transform: scale(1.16);
+      }
+    }
+
+    /* Slow, meditative nebula breathing & drift */
+    .nebula-1 {
+      transform-origin: center;
+      animation: nebulaBreath1 calc(26s * var(--speed)) ease-in-out infinite;
+    }
+    .nebula-2 {
+      transform-origin: center;
+      animation: nebulaBreath2 calc(32s * var(--speed)) ease-in-out infinite;
+    }
+    .nebula-3 {
+      transform-origin: center;
+      animation: nebulaBreath3 calc(22s * var(--speed)) ease-in-out infinite;
+    }
+    @keyframes nebulaBreath1 {
+      0%, 100% { transform: translate(0px, 0px) scale(1);    opacity: 0.78; }
+      50%      { transform: translate(14px, -10px) scale(1.06); opacity: 0.96; }
+    }
+    @keyframes nebulaBreath2 {
+      0%, 100% { transform: translate(0px, 0px) scale(1);     opacity: 0.72; }
+      50%      { transform: translate(-16px, 12px) scale(1.08); opacity: 0.92; }
+    }
+    @keyframes nebulaBreath3 {
+      0%, 100% { transform: translate(0px, 0px) scale(0.98); opacity: 0.68; }
+      50%      { transform: translate(10px, 8px) scale(1.05);  opacity: 0.88; }
+    }
+
+    /* Distant spiral galaxy subtle luminous pulse */
+    .galaxy-core {
+      transform-origin: center;
+      animation: galaxyPulse calc(18s * var(--speed)) ease-in-out infinite;
+    }
+    @keyframes galaxyPulse {
+      0%, 100% { opacity: 0.78; transform: scale(1) rotate(0deg); }
+      50%      { opacity: 0.95; transform: scale(1.04) rotate(2deg); }
+    }
+
+    /* ==========================================================================
+       RINGED GAS GIANT & ORBITING MOON
+       ========================================================================== */
+    .planet-float {
+      transform-origin: center;
+      animation: planetHover calc(20s * var(--speed)) ease-in-out infinite;
+    }
+    @keyframes planetHover {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-4.5px); }
+    }
+
+    .moon-orbit {
+      transform-origin: center;
+      animation: moonDrift calc(28s * var(--speed)) ease-in-out infinite;
+    }
+    @keyframes moonDrift {
+      0%, 100% { transform: translate(0px, 0px); opacity: 0.88; }
+      50%      { transform: translate(10px, -4px); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       RARE SHOOTING STARS & DISTANT DRIFTING COMET
+       ========================================================================== */
+    .shoot-1 {
+      transform-origin: center;
+      animation: meteorOne calc(34s * var(--speed)) linear infinite;
+    }
+    @keyframes meteorOne {
+      0%, 88%   { opacity: 0;    transform: translate(0px, 0px); }
+      89.5%     { opacity: 0.95; transform: translate(-55px, 28px); }
+      93%       { opacity: 0;    transform: translate(-250px, 128px); }
+      100%      { opacity: 0;    transform: translate(-250px, 128px); }
+    }
+
+    .shoot-2 {
+      transform-origin: center;
+      animation: meteorTwo calc(46s * var(--speed)) linear infinite;
+    }
+    @keyframes meteorTwo {
+      0%, 42%   { opacity: 0;    transform: translate(0px, 0px); }
+      43.4%     { opacity: 0.85; transform: translate(-44px, 32px); }
+      46.5%     { opacity: 0;    transform: translate(-195px, 142px); }
+      100%      { opacity: 0;    transform: translate(-195px, 142px); }
+    }
+
+    /* Slow, peaceful distant comet gliding diagonally across the upper cosmos */
+    .comet-drift {
+      animation: cometGlide calc(95s * var(--speed)) linear infinite;
+    }
+    @keyframes cometGlide {
+      0%   { opacity: 0;    transform: translate(-180px, -70px); }
+      8%   { opacity: 0.72; }
+      88%  { opacity: 0.72; }
+      100% { opacity: 0;    transform: translate(1180px, 340px); }
+    }
+
+    /* Accessibility: Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .star, .nebula-1, .nebula-2, .nebula-3, .galaxy-core,
+      .planet-float, .moon-orbit, .shoot-1, .shoot-2, .comet-drift {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <svg id="scene" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Serene deep space universe animation with glowing nebulae, Milky Way dust band, distant ringed planet, spiral galaxy, and twinkling stars">
+      <defs>
+        <!-- ====================================================================
+             1. DEEP COSMIC VOID BACKGROUND GRADIENT
+             ==================================================================== -->
+        <linearGradient id="uv-void" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#01030a" />
+          <stop offset="48%" stop-color="#040a1a" />
+          <stop offset="82%" stop-color="#071026" />
+          <stop offset="100%" stop-color="#020510" />
+        </linearGradient>
+
+        <!-- Seamless Edge Vignette so all 4 borders melt into #020510 -->
+        <radialGradient id="uv-edge-vignette" cx="50%" cy="50%" r="54%">
+          <stop offset="55%" stop-color="#020510" stop-opacity="0" />
+          <stop offset="86%" stop-color="#020510" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#020510" stop-opacity="1" />
+        </radialGradient>
+
+        <!-- ====================================================================
+             2. ETHEREAL NEBULA RADIAL GRADIENTS
+             ==================================================================== -->
+        <!-- Deep Indigo / Violet Nebula Cloud -->
+        <radialGradient id="uv-nebula-indigo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#4338ca" stop-opacity="0.28" />
+          <stop offset="45%" stop-color="#312e81" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#020510" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Soft Cyan / Teal Cosmic Dust Cloud -->
+        <radialGradient id="uv-nebula-cyan" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22" />
+          <stop offset="48%" stop-color="#0369a1" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#020510" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Warm Rose-Gold / Amber Star-Forming Cloud -->
+        <radialGradient id="uv-nebula-rose" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.16" />
+          <stop offset="42%" stop-color="#be185d" stop-opacity="0.11" />
+          <stop offset="100%" stop-color="#020510" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Milky Way Diagonal Dust Band Gradient -->
+        <linearGradient id="uv-milkyway-band" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#93c5fd" stop-opacity="0" />
+          <stop offset="25%" stop-color="#bfdbfe" stop-opacity="0.07" />
+          <stop offset="50%" stop-color="#fde68a" stop-opacity="0.09" />
+          <stop offset="75%" stop-color="#c4b5fd" stop-opacity="0.07" />
+          <stop offset="100%" stop-color="#93c5fd" stop-opacity="0" />
+        </linearGradient>
+
+        <!-- ====================================================================
+             3. DISTANT RINGED GAS GIANT & SPIRAL GALAXY GRADIENTS
+             ==================================================================== -->
+        <!-- Gas Giant Sphere Shading (Crescent lit from upper-left) -->
+        <radialGradient id="uv-planet-sphere" cx="34%" cy="32%" r="68%">
+          <stop offset="0%" stop-color="#f6e3c5" />
+          <stop offset="32%" stop-color="#c9a882" />
+          <stop offset="68%" stop-color="#6b584c" />
+          <stop offset="90%" stop-color="#222333" />
+          <stop offset="100%" stop-color="#0b0f1d" />
+        </radialGradient>
+
+        <!-- Atmospheric Rim Halo around Gas Giant -->
+        <radialGradient id="uv-planet-halo" cx="50%" cy="50%" r="50%">
+          <stop offset="58%" stop-color="#fde68a" stop-opacity="0.16" />
+          <stop offset="78%" stop-color="#93c5fd" stop-opacity="0.07" />
+          <stop offset="100%" stop-color="#020510" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Translucent Planetary Rings -->
+        <linearGradient id="uv-ring-grad" x1="0" y1="0" x2="1" y2="0.4">
+          <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.12" />
+          <stop offset="25%" stop-color="#fde68a" stop-opacity="0.46" />
+          <stop offset="50%" stop-color="#e2e8f0" stop-opacity="0.58" />
+          <stop offset="78%" stop-color="#cbd5e1" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="#64748b" stop-opacity="0.08" />
+        </linearGradient>
+
+        <!-- Distant Spiral Galaxy Glow -->
+        <radialGradient id="uv-galaxy-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.92" />
+          <stop offset="24%" stop-color="#fde68a" stop-opacity="0.45" />
+          <stop offset="55%" stop-color="#93c5fd" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#020510" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Shooting Star & Comet Tail Gradients -->
+        <linearGradient id="uv-meteor-tail" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+          <stop offset="35%" stop-color="#bae6fd" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </linearGradient>
+
+        <linearGradient id="uv-comet-tail" x1="1" y1="0.3" x2="0" y2="0">
+          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.88" />
+          <stop offset="30%" stop-color="#7dd3fc" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+        </linearGradient>
+
+        <!-- ====================================================================
+             4. SVG GAUSSIAN BLUR & COSMIC GRAIN FILTERS
+             ==================================================================== -->
+        <filter id="uv-nebula-blur" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="28" />
+        </filter>
+
+        <filter id="uv-soft-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="3.5" />
+        </filter>
+
+        <filter id="uv-star-bloom" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="1.8" />
+        </filter>
+
+        <!-- Subtle fine cosmic dust grain -->
+        <filter id="uv-cosmic-grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="42" stitchTiles="stitch" result="noise" />
+          <feColorMatrix in="noise" type="saturate" values="0" />
+        </filter>
+
+        <!-- Clip path for planetary atmospheric bands -->
+        <clipPath id="uv-planet-clip">
+          <circle cx="0" cy="0" r="26" />
+        </clipPath>
+      </defs>
+
+      <!-- ======================================================================
+           1. DEEP COSMIC VOID BACKGROUND & SUBTLE GRAIN
+           ====================================================================== -->
+      <rect width="1000" height="620" fill="url(#uv-void)" />
+      <rect width="1000" height="620" fill="#93c5fd" opacity="0.025" filter="url(#uv-cosmic-grain)" style="mix-blend-mode: soft-light;" />
+
+      <!-- ======================================================================
+           2. ETHEREAL MULTI-LAYERED NEBULAE & MILKY WAY DUST BAND
+           ====================================================================== -->
+      <g style="opacity: var(--nebula-opacity, 0.9);">
+        <!-- Diagonal Milky Way Star-Dust Ribbon (Lower-Left to Upper-Right) -->
+        <g transform="translate(500, 310) rotate(-26)">
+          <ellipse class="milkyway-dust" cx="0" cy="0" rx="640" ry="95" fill="url(#uv-milkyway-band)" filter="url(#uv-nebula-blur)" />
+          <ellipse cx="20" cy="8" rx="540" ry="44" fill="url(#uv-nebula-band)" opacity="0.85" filter="url(#uv-nebula-blur)" />
+        </g>
+
+        <!-- Upper-Left Indigo & Cyan Nebula Cloud -->
+        <ellipse class="nebula-cloud nebula-1" cx="275" cy="185" rx="230" ry="145" fill="url(#uv-nebula-indigo)" filter="url(#uv-nebula-blur)" />
+        <ellipse class="nebula-cloud nebula-3" cx="345" cy="225" rx="170" ry="110" fill="url(#uv-nebula-cyan)" filter="url(#uv-nebula-blur)" />
+
+        <!-- Center-Right Warm Rose-Gold & Violet Nebula Cloud -->
+        <ellipse class="nebula-cloud nebula-2" cx="685" cy="360" rx="250" ry="155" fill="url(#uv-nebula-indigo)" filter="url(#uv-nebula-blur)" />
+        <ellipse class="nebula-cloud nebula-1" cx="615" cy="315" rx="185" ry="115" fill="url(#uv-nebula-rose)" filter="url(#uv-nebula-blur)" />
+
+        <!-- Subtle Lower-Left Deep Teal Mist -->
+        <ellipse class="nebula-cloud nebula-3" cx="220" cy="465" rx="195" ry="120" fill="url(#uv-nebula-cyan)" filter="url(#uv-nebula-blur)" />
+      </g>
+
+      <!-- ======================================================================
+           3. MULTI-DEPTH STARFIELD (BACKGROUND DUST, MID STARS & BRIGHT BEACONS)
+           ====================================================================== -->
+      <!-- Layer A: Faint Distant Background Pinpoint Stars -->
+      <g fill="#cbd5e1" opacity="0.55">
+        <circle cx="58" cy="72" r="0.6" />
+        <circle cx="94" cy="186" r="0.7" />
+        <circle cx="128" cy="312" r="0.6" />
+        <circle cx="146" cy="464" r="0.7" />
+        <circle cx="174" cy="96" r="0.6" />
+        <circle cx="198" cy="248" r="0.65" />
+        <circle cx="218" cy="388" r="0.6" />
+        <circle cx="234" cy="542" r="0.7" />
+        <circle cx="264" cy="64" r="0.6" />
+        <circle cx="292" cy="318" r="0.65" />
+        <circle cx="318" cy="492" r="0.6" />
+        <circle cx="348" cy="128" r="0.7" />
+        <circle cx="372" cy="274" r="0.6" />
+        <circle cx="396" cy="416" r="0.65" />
+        <circle cx="418" cy="568" r="0.6" />
+        <circle cx="442" cy="84" r="0.7" />
+        <circle cx="468" cy="216" r="0.6" />
+        <circle cx="492" cy="356" r="0.65" />
+        <circle cx="516" cy="512" r="0.6" />
+        <circle cx="542" cy="114" r="0.7" />
+        <circle cx="568" cy="262" r="0.6" />
+        <circle cx="592" cy="438" r="0.65" />
+        <circle cx="624" cy="74" r="0.6" />
+        <circle cx="648" cy="194" r="0.7" />
+        <circle cx="674" cy="498" r="0.6" />
+        <circle cx="712" cy="136" r="0.65" />
+        <circle cx="738" cy="288" r="0.6" />
+        <circle cx="764" cy="548" r="0.7" />
+        <circle cx="798" cy="82" r="0.6" />
+        <circle cx="826" cy="236" r="0.65" />
+        <circle cx="854" cy="412" r="0.6" />
+        <circle cx="888" cy="154" r="0.7" />
+        <circle cx="918" cy="324" r="0.6" />
+        <circle cx="946" cy="486" r="0.65" />
+        <!-- Milky Way dense fine star cluster sprinkles -->
+        <circle cx="242" cy="436" r="0.6" />
+        <circle cx="268" cy="418" r="0.7" />
+        <circle cx="312" cy="396" r="0.6" />
+        <circle cx="356" cy="374" r="0.65" />
+        <circle cx="404" cy="352" r="0.6" />
+        <circle cx="448" cy="328" r="0.7" />
+        <circle cx="486" cy="308" r="0.6" />
+        <circle cx="534" cy="284" r="0.65" />
+        <circle cx="578" cy="264" r="0.6" />
+        <circle cx="622" cy="242" r="0.7" />
+        <circle cx="668" cy="218" r="0.6" />
+        <circle cx="718" cy="196" r="0.65" />
+        <circle cx="764" cy="174" r="0.6" />
+      </g>
+
+      <!-- Layer B: Mid-Field Twinkling Stars (Cool Blue-White & Warm Gold Tints) -->
+      <g>
+        <circle class="star" style="--s-min:.35;--s-max:.95;animation-delay:-0.4s;animation-duration:calc(3.8s*var(--speed))" cx="84" cy="118" r="1.1" fill="#ffffff" />
+        <circle class="star" style="--s-min:.25;--s-max:.85;animation-delay:-1.7s;animation-duration:calc(4.6s*var(--speed))" cx="132" cy="246" r="0.95" fill="#cfe4ff" />
+        <circle class="star" style="--s-min:.4;--s-max:1;animation-delay:-2.9s;animation-duration:calc(3.4s*var(--speed))" cx="168" cy="412" r="1.15" fill="#ffe8c8" />
+        <circle class="star" style="--s-min:.3;--s-max:.88;animation-delay:-1.1s;animation-duration:calc(5.0s*var(--speed))" cx="214" cy="154" r="1.0" fill="#ffffff" />
+        <circle class="star" style="--s-min:.35;--s-max:.92;animation-delay:-2.3s;animation-duration:calc(4.1s*var(--speed))" cx="256" cy="296" r="1.1" fill="#cfe4ff" />
+        <circle class="star" style="--s-min:.25;--s-max:.82;animation-delay:-0.8s;animation-duration:calc(4.8s*var(--speed))" cx="288" cy="462" r="0.95" fill="#ffffff" />
+        <circle class="star" style="--s-min:.45;--s-max:1;animation-delay:-3.4s;animation-duration:calc(3.5s*var(--speed))" cx="326" cy="88" r="1.2" fill="#ffe8c8" />
+        <circle class="star" style="--s-min:.3;--s-max:.86;animation-delay:-1.5s;animation-duration:calc(4.4s*var(--speed))" cx="364" cy="348" r="1.0" fill="#ffffff" />
+        <circle class="star" style="--s-min:.35;--s-max:.94;animation-delay:-2.7s;animation-duration:calc(3.9s*var(--speed))" cx="408" cy="186" r="1.1" fill="#cfe4ff" />
+        <circle class="star" style="--s-min:.25;--s-max:.8;animation-delay:-0.6s;animation-duration:calc(5.1s*var(--speed))" cx="436" cy="488" r="0.9" fill="#ffd2b3" />
+        <circle class="star" style="--s-min:.4;--s-max:.98;animation-delay:-2.1s;animation-duration:calc(3.7s*var(--speed))" cx="478" cy="126" r="1.15" fill="#ffffff" />
+        <circle class="star" style="--s-min:.3;--s-max:.85;animation-delay:-3.1s;animation-duration:calc(4.5s*var(--speed))" cx="512" cy="298" r="1.0" fill="#ffe8c8" />
+        <circle class="star" style="--s-min:.35;--s-max:.92;animation-delay:-1.3s;animation-duration:calc(4.2s*var(--speed))" cx="548" cy="436" r="1.1" fill="#cfe4ff" />
+        <circle class="star" style="--s-min:.4;--s-max:.96;animation-delay:-2.5s;animation-duration:calc(3.6s*var(--speed))" cx="586" cy="168" r="1.15" fill="#ffffff" />
+        <circle class="star" style="--s-min:.25;--s-max:.84;animation-delay:-0.9s;animation-duration:calc(4.9s*var(--speed))" cx="628" cy="342" r="0.95" fill="#ffe8c8" />
+        <circle class="star" style="--s-min:.35;--s-max:.92;animation-delay:-3.6s;animation-duration:calc(4.0s*var(--speed))" cx="664" cy="104" r="1.1" fill="#cfe4ff" />
+        <circle class="star" style="--s-min:.3;--s-max:.88;animation-delay:-1.8s;animation-duration:calc(4.7s*var(--speed))" cx="702" cy="464" r="1.0" fill="#ffffff" />
+        <circle class="star" style="--s-min:.4;--s-max:.98;animation-delay:-2.8s;animation-duration:calc(3.5s*var(--speed))" cx="746" cy="242" r="1.2" fill="#ffd2b3" />
+        <circle class="star" style="--s-min:.3;--s-max:.85;animation-delay:-1.2s;animation-duration:calc(4.4s*var(--speed))" cx="812" cy="368" r="1.0" fill="#cfe4ff" />
+        <circle class="star" style="--s-min:.35;--s-max:.94;animation-delay:-2.4s;animation-duration:calc(3.8s*var(--speed))" cx="868" cy="112" r="1.1" fill="#ffffff" />
+        <circle class="star" style="--s-min:.3;--s-max:.86;animation-delay:-0.5s;animation-duration:calc(4.6s*var(--speed))" cx="904" cy="438" r="1.0" fill="#ffe8c8" />
+        <circle class="star" style="--s-min:.35;--s-max:.92;animation-delay:-3.2s;animation-duration:calc(4.1s*var(--speed))" cx="938" cy="212" r="1.1" fill="#cfe4ff" />
+      </g>
+
+      <!-- Layer C: Prominent Luminous Guide Stars with Soft Halos -->
+      <g>
+        <!-- Upper-Left Blue-White Star -->
+        <g transform="translate(182, 118)">
+          <circle r="5.5" fill="#93c5fd" opacity="0.22" filter="url(#uv-star-bloom)" />
+          <circle class="star" style="--s-min:.65;--s-max:1;animation-duration:calc(3.4s*var(--speed))" r="1.7" fill="#ffffff" />
+        </g>
+        <!-- Center-Top Warm Golden Star -->
+        <g transform="translate(524, 76)">
+          <circle r="6" fill="#fde68a" opacity="0.24" filter="url(#uv-star-bloom)" />
+          <circle class="star" style="--s-min:.6;--s-max:1;animation-delay:-1.4s;animation-duration:calc(3.9s*var(--speed))" r="1.8" fill="#fffbeb" />
+        </g>
+        <!-- Lower-Center Luminous Star -->
+        <g transform="translate(462, 412)">
+          <circle r="5.5" fill="#bae6fd" opacity="0.22" filter="url(#uv-star-bloom)" />
+          <circle class="star" style="--s-min:.65;--s-max:1;animation-delay:-2.2s;animation-duration:calc(3.6s*var(--speed))" r="1.65" fill="#ffffff" />
+        </g>
+        <!-- Right-Side Warm Rose-Gold Star -->
+        <g transform="translate(842, 274)">
+          <circle r="6" fill="#fed7aa" opacity="0.24" filter="url(#uv-star-bloom)" />
+          <circle class="star" style="--s-min:.6;--s-max:1;animation-delay:-0.9s;animation-duration:calc(4.1s*var(--speed))" r="1.75" fill="#fff7ed" />
+        </g>
+      </g>
+
+      <!-- ======================================================================
+           4. DISTANT SPIRAL GALAXY (UPPER-LEFT COSMIC DISTANCE)
+           ====================================================================== -->
+      <g class="galaxy-core" transform="translate(310, 175) rotate(-32)">
+        <ellipse cx="0" cy="0" rx="34" ry="11" fill="url(#uv-galaxy-glow)" filter="url(#uv-soft-glow)" />
+        <!-- Delicate Spiral Arms -->
+        <path d="M-24 2 Q-12 -8 0 0 Q12 8 24 -2" fill="none" stroke="#dbeafe" stroke-width="1.1" opacity="0.45" stroke-linecap="round" />
+        <path d="M-18 -3 Q-6 6 0 0 Q6 -6 18 3" fill="none" stroke="#fde68a" stroke-width="0.9" opacity="0.4" stroke-linecap="round" />
+        <!-- Bright Galactic Core -->
+        <ellipse cx="0" cy="0" rx="5.5" ry="2.8" fill="#fffbeb" opacity="0.92" />
+      </g>
+
+      <!-- ======================================================================
+           5. DISTANT RINGED GAS GIANT PLANET & ORBITING MOON (MID-RIGHT)
+           ====================================================================== -->
+      <g class="planet-float" transform="translate(685, 295)">
+        <!-- Soft Atmospheric Outer Halo -->
+        <circle cx="0" cy="0" r="56" fill="url(#uv-planet-halo)" />
+
+        <!-- Back Half of Planetary Rings (Behind Planet Sphere) -->
+        <g transform="rotate(-22)">
+          <path d="M -64 0 A 64 17 0 0 1 64 0" fill="none" stroke="url(#uv-ring-grad)" stroke-width="6.5" opacity="0.75" />
+          <path d="M -52 0 A 52 13.5 0 0 1 52 0" fill="none" stroke="#e2e8f0" stroke-width="2" opacity="0.38" />
+        </g>
+
+        <!-- Gas Giant Sphere -->
+        <circle cx="0" cy="0" r="26" fill="url(#uv-planet-sphere)" />
+
+        <!-- Subtle Cloud Belts Clipped to Planet Sphere -->
+        <g clip-path="url(#uv-planet-clip)" opacity="0.24">
+          <ellipse cx="-2" cy="-11" rx="28" ry="4" fill="#fef3c7" transform="rotate(-22)" />
+          <ellipse cx="0" cy="-3" rx="28" ry="3.2" fill="#78350f" transform="rotate(-22)" />
+          <ellipse cx="1" cy="5" rx="28" ry="4.5" fill="#fde68a" transform="rotate(-22)" />
+          <ellipse cx="2" cy="13" rx="28" ry="3" fill="#451a03" transform="rotate(-22)" />
+        </g>
+
+        <!-- Crescent Rim Highlight on Upper-Left Limb -->
+        <path d="M -18 -18.5 A 26 26 0 0 1 14 -21.8" fill="none" stroke="#fffbeb" stroke-width="1.2" opacity="0.65" stroke-linecap="round" />
+
+        <!-- Front Half of Planetary Rings (In Front of Planet Sphere) -->
+        <g transform="rotate(-22)">
+          <path d="M -64 0 A 64 17 0 0 0 64 0" fill="none" stroke="url(#uv-ring-grad)" stroke-width="6.5" opacity="0.92" />
+          <path d="M -52 0 A 52 13.5 0 0 0 52 0" fill="none" stroke="#fffbeb" stroke-width="1.8" opacity="0.48" />
+          <!-- Cassini Division Dark Gap -->
+          <path d="M -57.5 0 A 57.5 15 0 0 0 57.5 0" fill="none" stroke="#040814" stroke-width="1.1" opacity="0.65" />
+        </g>
+
+        <!-- Tiny Distant Orbiting Moon -->
+        <g class="moon-orbit" transform="translate(76, -34)">
+          <circle cx="0" cy="0" r="5" fill="#bae6fd" opacity="0.22" filter="url(#uv-star-bloom)" />
+          <circle cx="0" cy="0" r="2.3" fill="#e2e8f0" />
+          <path d="M -1.6 -1.6 A 2.3 2.3 0 0 1 1.4 -1.8" fill="none" stroke="#ffffff" stroke-width="0.7" />
+        </g>
+      </g>
+
+      <!-- ======================================================================
+           6. RARE SHOOTING STARS & SLOW DRIFTING COMET
+           ====================================================================== -->
+      <!-- Meteor 1 (Upper-Right to Center) -->
+      <g class="shoot-1">
+        <line x1="610" y1="88" x2="682" y2="51" stroke="url(#uv-meteor-tail)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="610" cy="88" r="1.4" fill="#ffffff" />
+      </g>
+
+      <!-- Meteor 2 (Left-Mid Sky) -->
+      <g class="shoot-2">
+        <line x1="360" y1="265" x2="416" y2="224" stroke="url(#uv-meteor-tail)" stroke-width="1.4" stroke-linecap="round" />
+        <circle cx="360" cy="265" r="1.2" fill="#e0f2fe" />
+      </g>
+
+      <!-- Distant Peaceful Comet Gliding Across the Cosmos -->
+      <g class="comet-drift" transform="translate(0, 125) rotate(16)">
+        <ellipse cx="-26" cy="0" rx="34" ry="2.6" fill="url(#uv-comet-tail)" filter="url(#uv-soft-glow)" />
+        <line x1="0" y1="0" x2="-48" y2="0" stroke="url(#uv-comet-tail)" stroke-width="1.4" stroke-linecap="round" />
+        <circle cx="0" cy="0" r="3.8" fill="#bae6fd" opacity="0.35" filter="url(#uv-star-bloom)" />
+        <circle cx="0" cy="0" r="1.6" fill="#ffffff" />
+      </g>
+
+      <!-- ======================================================================
+           7. SEAMLESS EDGE VIGNETTE INTO MIDNIGHT VOID (#020510)
+           ====================================================================== -->
+      <rect width="1000" height="620" fill="url(#uv-edge-vignette)" pointer-events="none" />
+    </svg>
+  </div>
+
+  <script>
+    (function () {
+      var svg = document.getElementById('scene');
+
+      // Responsive aspect ratio scaling:
+      // Keeps the entire 1000x620 cosmic composition proportionally scaled on mobile/tablet
+      // and fills wide desktop screens edge-to-edge without any letterbox bars.
+      function updateResponsiveFit() {
+        if (!svg) return;
+        var w = window.innerWidth || document.documentElement.clientWidth || 1000;
+        var h = window.innerHeight || document.documentElement.clientHeight || 620;
+        if (!w || !h) return;
+
+        if (w / h >= 1000 / 620) {
+          svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+        } else {
+          svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+        }
+      }
+
+      updateResponsiveFit();
+      window.addEventListener('resize', updateResponsiveFit, { passive: true });
+      window.addEventListener('orientationchange', updateResponsiveFit, { passive: true });
+    })();
+  </script>
+</body>
+</html>

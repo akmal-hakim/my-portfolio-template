@@ -1,0 +1,810 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+
+const skillAreas = [
+	{
+		number: '01',
+		icon: '/images/resume/icons/technology.png',
+		tone: 'technology',
+		title: 'Technology',
+		description: 'Software engineering, data analysis and digital design.',
+		details: 'PHP · Laravel · Carbon · MySQL · SQL · HTML · JavaScript · WordPress · Power BI · Excel',
+	},
+	{
+		number: '02',
+		icon: '/images/resume/icons/arts.png',
+		tone: 'arts',
+		title: 'Art & design',
+		description: 'Making time for art as a way to explore and express ideas.',
+		details: 'Graphic design · Photoshop · InDesign',
+	},
+	{
+		number: '03',
+		icon: '/images/resume/icons/writing.png',
+		tone: 'writing',
+		title: 'Writing',
+		description: 'Turning curiosity and observations into writing published online.',
+		details: 'Research · Storytelling · Communication',
+	},
+];
+
+const experience = [
+	{
+		company: 'PETRONAS',
+		logo: '/images/resume/logos/petronas.png',
+		role: 'PROTÉGÉ-GEES',
+		dates: 'Mar 2023 — Mar 2024',
+		points: [
+			'Supported Legal Downstream lawyers with KYC research, records, invoices and orders in SMARTGEP and PD; planned travel and event budgets and tracked spending in Power BI.',
+			'Organized 11 Legal Downstream programs and supported Group Legal events as a moderator, usher and committee member.',
+			'Received 2023 Focused Recognition for Customer Focused, Innovate Now and Courage to Act. Tools included Excel, Power BI, Photoshop and InDesign.',
+		],
+	},
+	{
+		company: 'Pandai',
+		logo: '/images/resume/logos/pandai.png',
+		role: 'Software Engineer',
+		dates: 'Mar 2022 — Nov 2022',
+		points: [
+			'Built and maintained PHP/Laravel, MySQL, HTML and JavaScript features in a five-person Agile team, using GitHub pull requests.',
+			'Built features for an education platform used by 400,000+ learners across Malaysia and Brunei, including recurring tasks and rewards with Carbon, Collective, Themevel and YajraBox.',
+			'Improved SQL for a database of 500,000+ records, with a focus on assignment workflows, UI/UX and planning.',
+		],
+	},
+	{
+		company: 'RentSmart Asia',
+		logo: '/images/resume/logos/rentsmart.png',
+		role: 'WordPress Developer',
+		dates: 'Jul 2018 — Sep 2018',
+		points: [
+			'Developed and maintained the company website while supporting its e-commerce team with WooCommerce.',
+			'Improved on-page SEO and added multivendor functionality with Dokan.',
+		],
+	},
+];
+
+const education = [
+	{
+		school: 'UiTM',
+		logo: '/images/resume/logos/uitm.png',
+		program: 'Bachelor of Computer Science (Hons)',
+		dates: '2020 — 2022',
+		notes: [
+			'Second Class (Upper).',
+			'Executive committee member of Kelab Debat dan Pidato, planning English debate activities; served on the jury for the UiTM Negeri Sembilan Rector Cup and joined a Capture the Flag competition.',
+		],
+	},
+	{
+		school: 'UiTM',
+		logo: '/images/resume/logos/uitm.png',
+		program: 'Diploma in Computer Science',
+		dates: '2017 — 2019',
+		notes: [
+			'First Class; took part in JPAM co-curricular initiatives for three semesters.',
+			'English debater at the International Debate Johor Cup and UiTM Vice Chancellor Cup; winner of the UiTM Segamat Interfaculty Debate. Also joined coding and Capture the Flag competitions.',
+		],
+	},
+	{
+		school: 'SMK Bandar Damai Perdana',
+		logo: '/images/resume/logos/smk.png',
+		program: 'Pure Science',
+		dates: '2013 — 2017',
+		notes: [
+			'5A, 4B, 1C; President of the ICT Club, English debater, librarian and treasurer.',
+			'Member of the Kadet Polis marching team, trained by police officers.',
+		],
+	},
+];
+
+const highlights = [
+	{
+		image: '/images/resume/petronas-engagement.jpg',
+		logo: '/images/resume/logos/petronas.png',
+		alt: 'PETRONAS Legal Downstream Engagement event screen',
+		category: 'PETRONAS · EVENT',
+		title: 'Legal Downstream Engagement',
+		description: 'Coordinated event setup, food orders, slides and video with the Legal Downstream team.',
+	},
+	{
+		image: '/images/resume/petronas-events.jpg',
+		logo: '/images/resume/logos/petronas.png',
+		alt: 'Audience at a PETRONAS gas seminar',
+		category: 'PETRONAS · EVENTS',
+		title: 'Seminar & Lunch-and-Learn',
+		description: 'Supported the 2023 gas seminar as usher and photographer, and moderated Lunch & Learn for a PETRONAS veteran with 43 years of service.',
+	},
+	{
+		image: '/images/resume/pandai-recurring.png',
+		logo: '/images/resume/logos/pandai.png',
+		alt: 'Pandai recurring-task feature interface',
+		category: 'PANDAI · PRODUCT',
+		title: 'Recurring student tasks',
+		description: 'Created daily, weekly and monthly recurring tasks tied to premium features and rewards.',
+	},
+	{
+		image: '/images/resume/pandai-assignments.png',
+		logo: '/images/resume/logos/pandai.png',
+		alt: 'Pandai class assignments interface',
+		category: 'PANDAI · PRODUCT',
+		title: 'All-class assignments',
+		description: 'Built assignment sorting by latest, completed and overdue, backed by SQL queries across classes.',
+	},
+];
+
+const educationMoments = [
+	{
+		image: '/images/resume/education-highschool.webp',
+		alt: 'A high school memory from Akmal’s portfolio gallery',
+		label: 'High school',
+	},
+	{
+		image: '/images/resume/education-diploma.webp',
+		alt: 'A diploma-era memory from Akmal’s portfolio gallery',
+		label: 'Diploma',
+	},
+	{
+		image: '/images/resume/education-bachelor.webp',
+		alt: 'A bachelor’s degree memory from Akmal’s portfolio gallery',
+		label: 'Bachelor’s',
+	},
+];
+---
+
+<PortfolioLayout title="Resume | Portfolio" activePage="resume">
+	<div class="resume-page">
+		<header class="resume-intro">
+			<img
+				class="resume-portrait"
+				src="/images/resume/profile.png"
+				alt="Portrait of Muhammad Akmal Hakim"
+				width="96"
+				height="96"
+				fetchpriority="high"
+			/>
+			<div class="resume-intro__copy">
+				<p class="eyebrow">PROFILE / RESUME</p>
+				<h1 id="resume-name">Muhammad Akmal Hakim</h1>
+				<p class="resume-summary">
+					Computer Science graduate from UiTM, based in Kuala Lumpur. I work across software engineering,
+					data analysis, design, writing and administration.
+				</p>
+				<div class="resume-meta">
+					<span>UiTM Computer Science</span>
+					<span>Kuala Lumpur, Malaysia</span>
+				</div>
+			</div>
+		</header>
+
+		<section class="resume-section" aria-labelledby="skills-heading">
+			<div class="section-heading">
+				<p class="eyebrow">A LITTLE BIT OF EVERYTHING</p>
+				<h2 id="skills-heading">Skills & interests</h2>
+			</div>
+			<div class="skill-grid">
+				{skillAreas.map((skill) => (
+					<article class:list={['skill-card', `skill-card--${skill.tone}`]}>
+						<div class="skill-card__topline">
+							<img src={skill.icon} alt="" width="58" height="58" loading="lazy" />
+							<span class="skill-card__number">{skill.number}</span>
+						</div>
+						<h3>{skill.title}</h3>
+						<p>{skill.description}</p>
+						<span class="skill-card__details">{skill.details}</span>
+					</article>
+				))}
+			</div>
+		</section>
+
+		<div class="career-grid">
+			<section class="resume-section" aria-labelledby="experience-heading">
+				<div class="section-heading">
+					<p class="eyebrow">CAREER</p>
+					<h2 id="experience-heading">Experience</h2>
+				</div>
+				<div class="timeline-list">
+					{experience.map((item) => (
+						<article class="timeline-card">
+							<div class="timeline-card__heading">
+								<div class="timeline-card__identity">
+									<img class="timeline-card__logo" src={item.logo} alt="" width="52" height="52" loading="lazy" />
+									<div>
+										<h3>{item.company}</h3>
+										<p class="timeline-card__role">{item.role}</p>
+									</div>
+								</div>
+								<time>{item.dates}</time>
+							</div>
+							<ul>
+								{item.points.map((point) => <li>{point}</li>)}
+							</ul>
+						</article>
+					))}
+				</div>
+			</section>
+
+			<section class="resume-section" aria-labelledby="education-heading">
+				<div class="section-heading">
+					<p class="eyebrow">LEARNING</p>
+					<h2 id="education-heading">Education</h2>
+				</div>
+				<div class="timeline-list">
+					{education.map((item) => (
+						<article class="timeline-card">
+							<div class="timeline-card__heading">
+								<div class="timeline-card__identity">
+									<img class="timeline-card__logo" src={item.logo} alt="" width="52" height="52" loading="lazy" />
+									<div>
+										<h3>{item.school}</h3>
+										<p class="timeline-card__role">{item.program}</p>
+									</div>
+								</div>
+								<time>{item.dates}</time>
+							</div>
+							<ul>
+								{item.notes.map((note) => <li>{note}</li>)}
+							</ul>
+						</article>
+					))}
+				</div>
+			</section>
+		</div>
+
+		<section class="resume-section" aria-labelledby="education-gallery-heading">
+			<div class="section-heading">
+				<p class="eyebrow">MILESTONES</p>
+				<h2 id="education-gallery-heading">Education gallery</h2>
+			</div>
+			<div class="education-gallery">
+				{educationMoments.map((moment) => (
+					<figure class="education-gallery__item">
+						<img src={moment.image} alt={moment.alt} loading="lazy" />
+						<figcaption>{moment.label}</figcaption>
+					</figure>
+				))}
+			</div>
+		</section>
+
+		<section class="resume-section" aria-labelledby="highlights-heading">
+			<div class="section-heading section-heading--row">
+				<div>
+					<p class="eyebrow">SELECTED MOMENTS</p>
+					<h2 id="highlights-heading">Work highlights</h2>
+				</div>
+				<p class="section-heading__note">A few things I helped bring to life.</p>
+			</div>
+			<div class="highlight-grid">
+				{highlights.map((item) => (
+					<article class="highlight-card">
+						<img src={item.image} alt={item.alt} loading="lazy" />
+						<div class="highlight-card__copy">
+							<div class="highlight-card__meta">
+								<img src={item.logo} alt="" width="30" height="30" loading="lazy" />
+								<p class="eyebrow">{item.category}</p>
+							</div>
+							<h3>{item.title}</h3>
+							<p>{item.description}</p>
+						</div>
+					</article>
+				))}
+			</div>
+		</section>
+	</div>
+</PortfolioLayout>
+
+<style>
+	.resume-page {
+		width: min(100%, 896px);
+		margin: 0 auto;
+		padding: 42px clamp(20px, 4vw, 36px) 72px;
+	}
+
+	.resume-intro {
+		display: flex;
+		align-items: center;
+		gap: 24px;
+		padding: 26px 28px;
+		border: 1px solid rgb(228 228 231 / 82%);
+		border-radius: 14px;
+		background: rgb(255 255 255 / 84%);
+		box-shadow: 0 8px 26px -20px rgb(24 24 27 / 25%);
+	}
+
+	.resume-portrait {
+		width: 108px;
+		height: 108px;
+		flex: 0 0 108px;
+		border: 3px solid #fff;
+		border-radius: 50%;
+		object-fit: cover;
+		box-shadow: 0 0 0 1px #e4e4e7, 0 5px 14px rgb(39 39 42 / 10%);
+	}
+
+	.resume-intro__copy {
+		min-width: 0;
+	}
+
+	.eyebrow {
+		margin: 0;
+		color: #7772c7;
+		font-family: 'Courier New', monospace;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.13em;
+		line-height: 1.4;
+		text-transform: uppercase;
+	}
+
+	.resume-intro h1 {
+		margin: 3px 0 5px;
+		color: #27272a;
+		font-size: clamp(26px, 3vw, 34px);
+		letter-spacing: -0.035em;
+		line-height: 1.15;
+	}
+
+	.resume-summary {
+		max-width: 780px;
+		margin: 0;
+		color: #52525b;
+		font-size: 14px;
+		line-height: 1.65;
+	}
+
+	.resume-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-top: 13px;
+	}
+
+	.resume-meta span {
+		padding: 6px 11px;
+		border: 1px solid #e8e7f8;
+		border-radius: 999px;
+		background: #f7f6ff;
+		color: #66628f;
+		font-size: 11px;
+		line-height: 1.2;
+	}
+
+	.resume-section {
+		margin-top: 34px;
+	}
+
+	.section-heading {
+		margin-bottom: 16px;
+	}
+
+	.section-heading h2 {
+		margin: 2px 0 0;
+		color: #27272a;
+		font-size: 24px;
+		letter-spacing: -0.025em;
+		line-height: 1.25;
+	}
+
+	.skill-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 14px;
+	}
+
+	.skill-card,
+	.timeline-card,
+	.highlight-card {
+		border: 1px solid #e7e7ec;
+		border-radius: 15px;
+		background: rgb(255 255 255 / 88%);
+		box-shadow: 0 10px 28px -20px rgb(24 24 27 / 34%);
+	}
+
+	.skill-card {
+		position: relative;
+		min-width: 0;
+		min-height: 246px;
+		padding: 22px;
+		transition:
+			transform 180ms ease,
+			box-shadow 180ms ease;
+	}
+
+	.skill-card:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 14px 28px -18px rgb(24 24 27 / 38%);
+	}
+
+	.skill-card--technology {
+		border-color: transparent;
+		background: #6c6ce5;
+		color: #fff;
+	}
+
+	.skill-card--arts {
+		border-color: transparent;
+		background: #f9d74c;
+		color: #27272a;
+	}
+
+	.skill-card--writing {
+		border-color: transparent;
+		background: #f97b8b;
+		color: #27272a;
+	}
+
+	.skill-card__topline {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 17px;
+	}
+
+	.skill-card__topline img {
+		width: 64px;
+		height: 64px;
+		padding: 5px;
+		border: 1px solid rgb(255 255 255 / 75%);
+		border-radius: 50%;
+		background: rgb(255 255 255 / 90%);
+		object-fit: contain;
+	}
+
+	.skill-card__number {
+		color: rgb(255 255 255 / 76%);
+		font-family: 'Courier New', monospace;
+		font-size: 12px;
+	}
+
+	.skill-card h3,
+	.timeline-card h3,
+	.highlight-card h3 {
+		margin: 0;
+		color: #303039;
+		font-size: 16px;
+		font-weight: 700;
+		line-height: 1.35;
+	}
+
+	.skill-card p {
+		margin: 8px 0 11px;
+		color: rgb(39 39 42 / 78%);
+		font-size: 13px;
+		line-height: 1.55;
+	}
+
+	.skill-card__details {
+		display: block;
+		padding-top: 11px;
+		border-top: 1px solid rgb(39 39 42 / 15%);
+		color: rgb(39 39 42 / 76%);
+		font-size: 11px;
+		line-height: 1.6;
+	}
+
+	.skill-card--technology h3,
+	.skill-card--technology p,
+	.skill-card--technology .skill-card__details {
+		color: #fff;
+	}
+
+	.skill-card--technology .skill-card__details {
+		border-color: rgb(255 255 255 / 28%);
+	}
+
+	.skill-card--arts .skill-card__number,
+	.skill-card--writing .skill-card__number {
+		color: rgb(39 39 42 / 48%);
+	}
+
+	.career-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: start;
+		gap: 22px;
+	}
+
+	.timeline-list {
+		position: relative;
+		display: grid;
+		gap: 14px;
+		padding-left: 20px;
+	}
+
+	.timeline-list::before {
+		position: absolute;
+		top: 18px;
+		bottom: 18px;
+		left: 6px;
+		width: 2px;
+		background: linear-gradient(#aaa4ed, #e6e3f7);
+		content: '';
+	}
+
+	.timeline-card {
+		position: relative;
+		min-width: 0;
+		padding: 18px;
+	}
+
+	.timeline-card::before {
+		position: absolute;
+		top: 26px;
+		left: -20px;
+		width: 12px;
+		height: 12px;
+		border: 3px solid #fff;
+		border-radius: 50%;
+		background: #7973d3;
+		box-shadow: 0 0 0 1px #bdb8eb;
+		content: '';
+	}
+
+	.timeline-card__heading {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		padding-bottom: 12px;
+		border-bottom: 1px solid #f0eff4;
+	}
+
+	.timeline-card__identity {
+		display: flex;
+		min-width: 0;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.timeline-card__logo {
+		width: 48px;
+		height: 48px;
+		flex: 0 0 48px;
+		padding: 5px;
+		border: 1px solid #e8e7ed;
+		border-radius: 50%;
+		background: #fff;
+		object-fit: contain;
+		box-shadow: 0 3px 9px rgb(39 39 42 / 8%);
+	}
+
+	.timeline-card__role {
+		margin: 4px 0 0;
+		color: #6b67a5;
+		font-size: 12px;
+		font-weight: 600;
+		line-height: 1.4;
+	}
+
+	.timeline-card time {
+		flex: 0 0 auto;
+		padding: 6px 9px;
+		border-radius: 7px;
+		background: #f4f3fc;
+		color: #6d68a5;
+		font-family: 'Courier New', monospace;
+		font-size: 10px;
+		line-height: 1.3;
+		white-space: nowrap;
+	}
+
+	.timeline-card ul {
+		display: grid;
+		gap: 8px;
+		margin: 13px 0 0;
+		padding-left: 17px;
+		color: #5f5f69;
+		font-size: 12px;
+		line-height: 1.6;
+	}
+
+	.timeline-card li::marker {
+		color: #9c97dc;
+	}
+
+	.section-heading--row {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 14px;
+	}
+
+	.section-heading__note {
+		margin: 0 0 1px;
+		color: #85858d;
+		font-size: 12px;
+	}
+
+	.education-gallery {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 14px;
+	}
+
+	.education-gallery__item {
+		margin: 0;
+		padding: 10px;
+		border: 1px solid #e7e7ec;
+		border-radius: 14px;
+		background: #fff;
+		box-shadow: 0 8px 22px -18px rgb(24 24 27 / 32%);
+	}
+
+	.education-gallery__item img {
+		display: block;
+		width: 100%;
+		height: 132px;
+		border-radius: 8px;
+		background: #f4f4f5;
+		object-fit: cover;
+	}
+
+	.education-gallery__item figcaption {
+		padding: 10px 3px 2px;
+		color: #52525b;
+		font-size: 12px;
+		font-weight: 600;
+	}
+
+	.highlight-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 14px;
+	}
+
+	.highlight-card {
+		display: grid;
+		min-width: 0;
+		grid-template-columns: minmax(130px, 0.4fr) minmax(0, 1fr);
+		align-items: center;
+		gap: 16px;
+		padding: 14px;
+	}
+
+	.highlight-card > img {
+		display: block;
+		width: 100%;
+		height: 126px;
+		border-radius: 9px;
+		background: #f4f4f5;
+		object-fit: cover;
+	}
+
+	.highlight-card__copy {
+		min-width: 0;
+	}
+
+	.highlight-card__copy .eyebrow {
+		margin-bottom: 0;
+		font-size: 10px;
+	}
+
+	.highlight-card__meta {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-bottom: 8px;
+	}
+
+	.highlight-card__meta img {
+		width: 32px;
+		height: 32px;
+		padding: 3px;
+		border: 1px solid #ecebf0;
+		border-radius: 50%;
+		background: #fff;
+		object-fit: contain;
+	}
+
+	.highlight-card__copy > p:last-child {
+		margin: 6px 0 0;
+		color: #71717a;
+		font-size: 12px;
+		line-height: 1.55;
+	}
+
+	@media (max-width: 760px) {
+		.career-grid {
+			grid-template-columns: 1fr;
+			gap: 4px;
+		}
+	}
+
+	@media (max-width: 760px) {
+		.resume-page {
+			padding: 26px 18px 46px;
+		}
+
+		.resume-intro {
+			align-items: flex-start;
+			gap: 16px;
+			padding: 20px;
+		}
+
+		.resume-portrait {
+			width: 76px;
+			height: 76px;
+			flex-basis: 76px;
+		}
+
+		.resume-intro h1 {
+			font-size: 22px;
+		}
+
+		.resume-summary {
+			font-size: 13px;
+		}
+
+		.skill-grid {
+			grid-template-columns: 1fr;
+			gap: 12px;
+		}
+
+		.skill-card {
+			min-height: 0;
+			padding: 18px;
+		}
+
+		.skill-card p {
+			margin: 3px 0;
+		}
+
+		.highlight-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.highlight-card {
+			grid-template-columns: 120px minmax(0, 1fr);
+		}
+
+		.highlight-card > img {
+			height: 106px;
+		}
+
+		.education-gallery {
+			gap: 8px;
+		}
+
+		.education-gallery__item {
+			padding: 6px;
+		}
+
+		.education-gallery__item img {
+			height: 92px;
+		}
+
+		.education-gallery__item figcaption {
+			padding: 8px 2px 2px;
+			font-size: 10px;
+		}
+
+		.section-heading--row {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 3px;
+		}
+	}
+
+	@media (max-width: 430px) {
+		.resume-intro {
+			align-items: center;
+		}
+
+		.resume-portrait {
+			width: 60px;
+			height: 60px;
+			flex-basis: 60px;
+		}
+
+		.resume-intro h1 {
+			font-size: 19px;
+		}
+
+		.resume-meta span {
+			font-size: 9px;
+		}
+
+		.timeline-card__heading {
+			flex-direction: column;
+			gap: 5px;
+		}
+	}
+</style>
