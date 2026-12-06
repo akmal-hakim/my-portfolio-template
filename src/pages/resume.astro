@@ -41,6 +41,28 @@ const experience = [
 		],
 	},
 	{
+		company: 'PETRONAS',
+		logo: '/images/resume/logos/petronas.png',
+		role: 'PROTÉGÉ-GEES',
+		dates: 'Mar 2023 — Mar 2024',
+		points: [
+			'Supported Legal Downstream lawyers with KYC research, records, invoices and orders in SMARTGEP and PD; planned travel and event budgets and tracked spending in Power BI.',
+			'Organized 11 Legal Downstream programs and supported Group Legal events as a moderator, usher and committee member.',
+			'Received 2023 Focused Recognition for Customer Focused, Innovate Now and Courage to Act. Tools included Excel, Power BI, Photoshop and InDesign.',
+		],
+	},
+	{
+		company: 'PETRONAS',
+		logo: '/images/resume/logos/petronas.png',
+		role: 'PROTÉGÉ-GEES',
+		dates: 'Mar 2023 — Mar 2024',
+		points: [
+			'Supported Legal Downstream lawyers with KYC research, records, invoices and orders in SMARTGEP and PD; planned travel and event budgets and tracked spending in Power BI.',
+			'Organized 11 Legal Downstream programs and supported Group Legal events as a moderator, usher and committee member.',
+			'Received 2023 Focused Recognition for Customer Focused, Innovate Now and Courage to Act. Tools included Excel, Power BI, Photoshop and InDesign.',
+		],
+	},
+	{
 		company: 'Pandai',
 		logo: '/images/resume/logos/pandai.png',
 		role: 'Software Engineer',
@@ -64,6 +86,16 @@ const experience = [
 ];
 
 const education = [
+	{
+		school: 'UiTM',
+		logo: '/images/resume/logos/uitm.png',
+		program: 'Bachelor of Computer Science (Hons)',
+		dates: '2020 — 2022',
+		notes: [
+			'Second Class (Upper).',
+			'Executive committee member of Kelab Debat dan Pidato, planning English debate activities; served on the jury for the UiTM Negeri Sembilan Rector Cup and joined a Capture the Flag competition.',
+		],
+	},
 	{
 		school: 'UiTM',
 		logo: '/images/resume/logos/uitm.png',
@@ -185,11 +217,11 @@ const educationMoments = [
 					<article class:list={['skill-card', `skill-card--${skill.tone}`]}>
 						<div class="skill-card__topline">
 							<img src={skill.icon} alt="" width="58" height="58" loading="lazy" />
-							<span class="skill-card__number">{skill.number}</span>
+							{/* <span class="skill-card__number">{skill.number}</span>*/}
 						</div>
 						<h3>{skill.title}</h3>
 						<p>{skill.description}</p>
-						<span class="skill-card__details">{skill.details}</span>
+						{/* <span class="skill-card__details">{skill.details}</span> */}
 					</article>
 				))}
 			</div>
@@ -436,6 +468,7 @@ const educationMoments = [
 		align-items: center;
 		justify-content: space-between;
 		margin-bottom: 17px;
+		justify-content: center;
 	}
 
 	.skill-card__topline img {

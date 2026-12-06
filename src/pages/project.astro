@@ -205,10 +205,14 @@ const totalProjects = projectGroups.reduce((total, group) => total + group.proje
 					A collection of work across software engineering, machine learning and data analysis.
 				</p>
 			</div>
+		
+			{/*
 			<div class="project-hero__index" aria-label={`${totalProjects} projects in 3 disciplines`}>
 				<strong>{String(totalProjects).padStart(2, '0')}</strong>
 				<span>projects<br />3 disciplines</span>
 			</div>
+			*/}
+
 			<nav class="project-jump" aria-label="Project categories">
 				{projectGroups.map((group) => (
 					<a href={`#${group.id}`}>
