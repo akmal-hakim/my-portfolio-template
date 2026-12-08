@@ -289,11 +289,25 @@ const educationMoments = [
 			<div class="education-gallery">
 				{educationMoments.map((moment) => (
 					<figure class="education-gallery__item">
-						<img src={moment.image} alt={moment.alt} loading="lazy" />
+						<button
+							class="education-gallery__image-button"
+							type="button"
+							aria-label={`Enlarge ${moment.label} image`}
+							data-image-src={moment.image}
+							data-image-alt={moment.alt}
+						>
+							<img src={moment.image} alt="" loading="lazy" />
+						</button>
 						<figcaption>{moment.label}</figcaption>
 					</figure>
 				))}
 			</div>
+			<dialog class="education-image-dialog" aria-label="Enlarged education image">
+				<button class="education-image-dialog__close" type="button" aria-label="Close enlarged image">
+					&times;
+				</button>
+				<img class="education-image-dialog__image" alt="" />
+			</dialog>
 		</section>
 
 		<section class="resume-section" aria-labelledby="highlights-heading">
@@ -322,6 +336,34 @@ const educationMoments = [
 		</section>
 	</div>
 </PortfolioLayout>
+
+<script>
+	const imageButtons = document.querySelectorAll<HTMLButtonElement>('.education-gallery__image-button');
+	const imageDialog = document.querySelector<HTMLDialogElement>('.education-image-dialog');
+	const dialogImage = imageDialog?.querySelector<HTMLImageElement>('.education-image-dialog__image');
+	const closeButton = imageDialog?.querySelector<HTMLButtonElement>('.education-image-dialog__close');
+
+	if (!imageDialog || !dialogImage || !closeButton) {
+		throw new Error('Education image dialog is missing required elements.');
+	}
+
+	imageButtons.forEach((button) => {
+		button.addEventListener('click', () => {
+			const src = button.dataset.imageSrc;
+			const alt = button.dataset.imageAlt;
+			if (!src || !alt) throw new Error('Education gallery image is missing its source or description.');
+
+			dialogImage.src = src;
+			dialogImage.alt = alt;
+			imageDialog.showModal();
+		});
+	});
+
+	closeButton.addEventListener('click', () => imageDialog.close());
+	imageDialog.addEventListener('click', (event) => {
+		if (event.target === imageDialog) imageDialog.close();
+	});
+</script>
 
 <style>
 	.resume-page {
@@ -661,6 +703,21 @@ const educationMoments = [
 		box-shadow: 0 8px 22px -18px rgb(24 24 27 / 32%);
 	}
 
+	.education-gallery__image-button {
+		display: block;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		border-radius: 8px;
+		background: transparent;
+		cursor: zoom-in;
+	}
+
+	.education-gallery__image-button:focus-visible {
+		outline: 2px solid #7770c5;
+		outline-offset: 3px;
+	}
+
 	.education-gallery__item img {
 		display: block;
 		width: 100%;
@@ -675,6 +732,45 @@ const educationMoments = [
 		color: #52525b;
 		font-size: 12px;
 		font-weight: 600;
+	}
+
+	.education-image-dialog {
+		position: fixed;
+		inset: 0;
+		margin: auto;
+		max-width: calc(100vw - 32px);
+		max-height: calc(100vh - 32px);
+		padding: 40px 12px 12px;
+		border: 1px solid rgb(255 255 255 / 24%);
+		border-radius: 14px;
+		background: #18181b;
+		box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
+	}
+
+	.education-image-dialog::backdrop {
+		background: rgb(0 0 0 / 82%);
+	}
+
+	.education-image-dialog__close {
+		position: absolute;
+		top: 8px;
+		right: 10px;
+		width: 30px;
+		height: 30px;
+		border: 1px solid rgb(255 255 255 / 28%);
+		border-radius: 50%;
+		background: rgb(255 255 255 / 10%);
+		color: #fff;
+		font-size: 22px;
+		line-height: 1;
+		cursor: pointer;
+	}
+
+	.education-image-dialog__image {
+		display: block;
+		max-width: calc(100vw - 56px);
+		max-height: calc(100vh - 88px);
+		object-fit: contain;
 	}
 
 	.highlight-grid {
