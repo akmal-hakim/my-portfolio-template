@@ -146,30 +146,90 @@ const education = [
 		program: 'Pure Science',
 		dates: '2013 — 2017',
 		notes: [
-			'5A, 4B, 1C; President of the ICT Club, English debater, librarian and treasurer.',
-			'Member of the Kadet Polis marching team, trained by police officers.',
+			'Grade : Pass',
+			'President of the ICT Club',
+			'English debater',
+			'Librarian, position as a treasurer.',
+			'Kadet Polis',
 		],
 	},
 ];
 
 const highlights = [
 	{
+		company: 'DOSM',
+		image: '/images/resume/oracle-apex-video.png',
+		logo: '/images/resume/logos/dosm.png',
+		alt: 'PETRONAS Legal Downstream Engagement event screen',
+		category: 'DOSM · EVENT',
+		title: 'DOSM Data',
+		description: 'From my previous experience on developing e-learning content, I was assigned to create an Oracle Apex beginner friendly video for the students.',
+	},
+	{
+		company: 'UiTM',
+		image: '/images/resume/oracle-apex-video.png',
+		logo: '/images/resume/logos/uitm.png',
+		alt: 'PETRONAS Legal Downstream Engagement event screen',
+		category: 'UiTM · EVENT',
+		title: 'Oracle Apex Video Tutorial',
+		description: 'From my previous experience on developing e-learning content, I was assigned to create an Oracle Apex beginner friendly video for the students.',
+	},
+	{
+		company: 'Bank Muamalat',
+		image: '/images/resume/petronas-engagement.jpg',
+		logo: '/images/resume/logos/bankmuamalat.png',
+		alt: 'PETRONAS Legal Downstream Engagement event screen',
+		category: 'Bank Muamalat · EVENT',
+		title: 'Robotic Processing Automation - RPA',
+		description: 'I was assigned with multiple RPA task to enhance the HR workflows, such as background screening, Hiring process and Order Tracking.',
+	},
+	{
+		company: 'Bank Muamalat',
+		image: '/images/resume/petronas-engagement.jpg',
+		logo: '/images/resume/logos/bankmuamalat.png',
+		alt: 'PETRONAS Legal Downstream Engagement event screen',
+		category: 'Bank Muamalat · EVENT',
+		title: 'Sales Performance Power BI Dashboard',
+		description: 'One of the big task that I was assigned was to create this dashboard. It connects with multiple database and this dashboard I used for top management in decision making (Firing, maintaining etc.) ',
+	},
+	{
+		company: 'Bank Muamalat',
+		image: '/images/resume/petronas-engagement.jpg',
+		logo: '/images/resume/logos/bankmuamalat.png',
+		alt: 'PETRONAS Legal Downstream Engagement event screen',
+		category: 'Bank Muamalat · EVENT',
+		title: '12 E-learning Video',
+		description: 'Under the human resource team, I developed 12 engaging e-learning video for digital transformation that was watched by the whole employee of Bank Muamalat, I developed it with minimal supervision. ',
+	},
+	{
+		company: 'PETRONAS',
 		image: '/images/resume/petronas-engagement.jpg',
 		logo: '/images/resume/logos/petronas.png',
 		alt: 'PETRONAS Legal Downstream Engagement event screen',
 		category: 'PETRONAS · EVENT',
-		title: 'Legal Downstream Engagement',
-		description: 'Coordinated event setup, food orders, slides and video with the Legal Downstream team.',
+		title: 'Event Management',
+		description: 'Throughout my days in PETRONAS, I have experience working in many events in which I helped in organising, planning, deco, order & invoices, and photography with minimal supervision. ',
 	},
 	{
-		image: '/images/resume/petronas-events.jpg',
+		company: 'PETRONAS',
+		image: '/images/resume/petronas-engagement.jpg',
 		logo: '/images/resume/logos/petronas.png',
-		alt: 'Audience at a PETRONAS gas seminar',
-		category: 'PETRONAS · EVENTS',
-		title: 'Seminar & Lunch-and-Learn',
-		description: 'Supported the 2023 gas seminar as usher and photographer, and moderated Lunch & Learn for a PETRONAS veteran with 43 years of service.',
+		alt: 'Poster and Video',
+		category: 'PETRONAS · EVENT',
+		title: 'Poster and Video',
+		description: 'There are so many posters, presentation slides, work magazines and videos that I did. One which I am proud of is the video I created for the Legal AGM where all PETRONAS legal team watched my video for the Legal Downstream Department',
 	},
 	{
+		company: 'PETRONAS',
+		image: '/images/resume/petronas-engagement.jpg',
+		logo: '/images/resume/logos/petronas.png',
+		alt: 'PETRONAS Legal Downstream Engagement event screen',
+		category: 'PETRONAS · EVENT',
+		title: 'Procurement',
+		description: 'I handled invoincing and purchase order for the Legal Downstream Team. From ordering food, equipment, hotel and flight invoice. I also made a dashboard using Power BI for easier insight.',
+	},
+	{
+		company: 'PANDAI',
 		image: '/images/resume/pandai-recurring.png',
 		logo: '/images/resume/logos/pandai.png',
 		alt: 'Pandai recurring-task feature interface',
@@ -178,6 +238,7 @@ const highlights = [
 		description: 'Created daily, weekly and monthly recurring tasks tied to premium features and rewards.',
 	},
 	{
+		company: 'PANDAI',
 		image: '/images/resume/pandai-assignments.png',
 		logo: '/images/resume/logos/pandai.png',
 		alt: 'Pandai class assignments interface',
@@ -186,6 +247,19 @@ const highlights = [
 		description: 'Built assignment sorting by latest, completed and overdue, backed by SQL queries across classes.',
 	},
 ];
+
+const highlightGroups = highlights.reduce<(typeof highlights[number] & { items: typeof highlights })[]>(
+	(groups, item) => {
+		const existingGroup = groups.find((group) => group.company === item.company);
+		if (existingGroup) {
+			existingGroup.items.push(item);
+		} else {
+			groups.push({ ...item, items: [item] });
+		}
+		return groups;
+	},
+	[],
+);
 
 const educationMoments = [
 	{
@@ -225,7 +299,7 @@ const educationMoments = [
 					data analysis, design, writing and administration.
 				</p>
 				<div class="resume-meta">
-					<span>UiTM Computer Science</span>
+					<!--  <span>UiTM Computer Science</span> -->
 					<span>Kuala Lumpur, Malaysia</span>
 				</div>
 			</div>
@@ -314,7 +388,7 @@ const educationMoments = [
 				{educationMoments.map((moment) => (
 					<figure class="education-gallery__item">
 						<button
-							class="education-gallery__image-button"
+							class="resume-image-button education-gallery__image-button"
 							type="button"
 							aria-label={`Enlarge ${moment.label} image`}
 							data-image-src={moment.image}
@@ -326,12 +400,6 @@ const educationMoments = [
 					</figure>
 				))}
 			</div>
-			<dialog class="education-image-dialog" aria-label="Enlarged education image">
-				<button class="education-image-dialog__close" type="button" aria-label="Close enlarged image">
-					&times;
-				</button>
-				<img class="education-image-dialog__image" alt="" />
-			</dialog>
 		</section>
 
 		<section class="resume-section" aria-labelledby="highlights-heading">
@@ -342,40 +410,67 @@ const educationMoments = [
 				</div>
 				<p class="section-heading__note">A few things I helped bring to life.</p>
 			</div>
-			<div class="highlight-grid">
-				{highlights.map((item) => (
-					<article class="highlight-card">
-						<img src={item.image} alt={item.alt} loading="lazy" />
-						<div class="highlight-card__copy">
-							<div class="highlight-card__meta">
-								<img src={item.logo} alt="" width="30" height="30" loading="lazy" />
-								<p class="eyebrow">{item.category}</p>
-							</div>
-							<h3>{item.title}</h3>
-							<p>{item.description}</p>
+			<div class="highlight-groups">
+				{highlightGroups.map((group) => (
+					<section class="highlight-company" aria-label={`${group.company} work highlights`}>
+						<header class="highlight-company__heading">
+							<img src={group.logo} alt="" width="36" height="36" loading="lazy" />
+							<h3>{group.company}</h3>
+						</header>
+						<div class="highlight-grid">
+							{group.items.map((item) => (
+								<article class="highlight-card">
+									<button
+										class="resume-image-button highlight-card__image-button"
+										type="button"
+										aria-label={`Enlarge ${item.title} image`}
+										data-image-src={item.image}
+										data-image-alt={item.alt}
+									>
+										<img src={item.image} alt="" loading="lazy" />
+									</button>
+									<div class="highlight-card__copy">
+										{/* 
+										<div class="highlight-card__meta">
+											<img src={item.logo} alt="" width="30" height="30" loading="lazy" />
+											<p class="eyebrow">{item.category}</p>
+										</div>
+										*/}
+										<h3>{item.title}</h3>
+										<p>{item.description}</p>
+									</div>
+								</article>
+							))}
 						</div>
-					</article>
+					</section>
 				))}
 			</div>
 		</section>
+
+		<dialog class="resume-image-dialog" aria-label="Enlarged resume image">
+			<button class="resume-image-dialog__close" type="button" aria-label="Close enlarged image">
+				&times;
+			</button>
+			<img class="resume-image-dialog__image" alt="" />
+		</dialog>
 	</div>
 </PortfolioLayout>
 
 <script>
-	const imageButtons = document.querySelectorAll<HTMLButtonElement>('.education-gallery__image-button');
-	const imageDialog = document.querySelector<HTMLDialogElement>('.education-image-dialog');
-	const dialogImage = imageDialog?.querySelector<HTMLImageElement>('.education-image-dialog__image');
-	const closeButton = imageDialog?.querySelector<HTMLButtonElement>('.education-image-dialog__close');
+	const imageButtons = document.querySelectorAll<HTMLButtonElement>('.resume-image-button');
+	const imageDialog = document.querySelector<HTMLDialogElement>('.resume-image-dialog');
+	const dialogImage = imageDialog?.querySelector<HTMLImageElement>('.resume-image-dialog__image');
+	const closeButton = imageDialog?.querySelector<HTMLButtonElement>('.resume-image-dialog__close');
 
 	if (!imageDialog || !dialogImage || !closeButton) {
-		throw new Error('Education image dialog is missing required elements.');
+		throw new Error('Resume image dialog is missing required elements.');
 	}
 
 	imageButtons.forEach((button) => {
 		button.addEventListener('click', () => {
 			const src = button.dataset.imageSrc;
 			const alt = button.dataset.imageAlt;
-			if (!src || !alt) throw new Error('Education gallery image is missing its source or description.');
+			if (!src || !alt) throw new Error('Resume gallery image is missing its source or description.');
 
 			dialogImage.src = src;
 			dialogImage.alt = alt;
@@ -758,7 +853,7 @@ const educationMoments = [
 		font-weight: 600;
 	}
 
-	.education-image-dialog {
+	.resume-image-dialog {
 		position: fixed;
 		inset: 0;
 		margin: auto;
@@ -771,11 +866,11 @@ const educationMoments = [
 		box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
 	}
 
-	.education-image-dialog::backdrop {
+	.resume-image-dialog::backdrop {
 		background: rgb(0 0 0 / 82%);
 	}
 
-	.education-image-dialog__close {
+	.resume-image-dialog__close {
 		position: absolute;
 		top: 8px;
 		right: 10px;
@@ -790,7 +885,7 @@ const educationMoments = [
 		cursor: pointer;
 	}
 
-	.education-image-dialog__image {
+	.resume-image-dialog__image {
 		display: block;
 		max-width: calc(100vw - 56px);
 		max-height: calc(100vh - 88px);
@@ -803,6 +898,39 @@ const educationMoments = [
 		gap: 14px;
 	}
 
+	.highlight-company {
+		padding: 18px 0 8px;
+		scroll-margin-top: 20px;
+	}
+
+	.highlight-company + .highlight-company {
+		margin-top: 16px;
+		border-top: 1px solid #e8e5ee;
+	}
+
+	.highlight-company__heading {
+		display: flex;
+		align-items: center;
+		gap: 9px;
+		margin-bottom: 12px;
+	}
+
+	.highlight-company__heading img {
+		width: 36px;
+		height: 36px;
+		padding: 4px;
+		border: 1px solid #ecebf0;
+		border-radius: 50%;
+		background: #fff;
+		object-fit: contain;
+	}
+
+	.highlight-company__heading h3 {
+		margin: 0;
+		color: #3f3f46;
+		font-size: 15px;
+	}
+
 	.highlight-card {
 		display: grid;
 		min-width: 0;
@@ -812,7 +940,22 @@ const educationMoments = [
 		padding: 14px;
 	}
 
-	.highlight-card > img {
+	.highlight-card__image-button {
+		display: block;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		border-radius: 9px;
+		background: transparent;
+		cursor: zoom-in;
+	}
+
+	.highlight-card__image-button:focus-visible {
+		outline: 2px solid #7770c5;
+		outline-offset: 3px;
+	}
+
+	.highlight-card__image-button img {
 		display: block;
 		width: 100%;
 		height: 126px;
@@ -908,7 +1051,7 @@ const educationMoments = [
 			grid-template-columns: 120px minmax(0, 1fr);
 		}
 
-		.highlight-card > img {
+		.highlight-card__image-button img {
 			height: 106px;
 		}
 

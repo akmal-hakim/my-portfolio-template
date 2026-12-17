@@ -241,19 +241,19 @@ const totalProjects = projectGroups.reduce((total, group) => total + group.proje
 					<div class="project-grid">
 						{group.projects.map((project) => (
 							<article class="project-card">
-								<a
+								<button
 									class="project-card__image-link"
-									href={project.image}
-									target="_blank"
-									rel="noreferrer"
+									type="button"
 									aria-label={`Open full-size image for ${project.title}`}
+									data-image-src={project.image}
+									data-image-alt={project.alt}
 								>
 									<div class="project-card__image">
 										<img src={project.image} alt={project.alt} loading="lazy" />
 									</div>
 									<span class="project-card__image-number">{project.number}</span>
 									<span class="project-card__image-hint">OPEN IMAGE ↗</span>
-								</a>
+								</button>
 								<div class="project-card__body">
 									<div class="project-card__title-row">
 										<h3>{project.title}</h3>
@@ -283,7 +283,42 @@ const totalProjects = projectGroups.reduce((total, group) => total + group.proje
 			<a href="#top">BACK TO TOP ↑</a>
 		</footer>
 	</div>
+
+	<dialog class="project-image-dialog" aria-label="Enlarged project image">
+		<button class="project-image-dialog__close" type="button" aria-label="Close enlarged image">
+			&times;
+		</button>
+		<img class="project-image-dialog__image" alt="" />
+	</dialog>
 </PortfolioLayout>
+
+<script>
+	const imageButtons = document.querySelectorAll<HTMLButtonElement>('.project-card__image-link');
+	const imageDialog = document.querySelector<HTMLDialogElement>('.project-image-dialog');
+	const dialogImage = imageDialog?.querySelector<HTMLImageElement>('.project-image-dialog__image');
+	const closeButton = imageDialog?.querySelector<HTMLButtonElement>('.project-image-dialog__close');
+
+	if (!imageDialog || !dialogImage || !closeButton) {
+		throw new Error('Project image dialog is missing required elements.');
+	}
+
+	imageButtons.forEach((button) => {
+		button.addEventListener('click', () => {
+			const src = button.dataset.imageSrc;
+			const alt = button.dataset.imageAlt;
+			if (!src || !alt) throw new Error('Project image is missing its source or description.');
+
+			dialogImage.src = src;
+			dialogImage.alt = alt;
+			imageDialog.showModal();
+		});
+	});
+
+	closeButton.addEventListener('click', () => imageDialog.close());
+	imageDialog.addEventListener('click', (event) => {
+		if (event.target === imageDialog) imageDialog.close();
+	});
+</script>
 
 <style>
 	.project-page {
@@ -523,9 +558,18 @@ const totalProjects = projectGroups.reduce((total, group) => total + group.proje
 	.project-card__image-link {
 		position: relative;
 		display: block;
+		width: 100%;
 		overflow: hidden;
+		padding: 0;
+		border: 0;
 		background: #eeedf3;
+		cursor: zoom-in;
 		text-decoration: none;
+	}
+
+	.project-card__image-link:focus-visible {
+		outline: 2px solid #7956bd;
+		outline-offset: -3px;
 	}
 
 	.project-card__image {
@@ -672,6 +716,45 @@ const totalProjects = projectGroups.reduce((total, group) => total + group.proje
 
 	.project-card__repo span {
 		font-size: 14px;
+	}
+
+	.project-image-dialog {
+		position: fixed;
+		inset: 0;
+		margin: auto;
+		max-width: calc(100vw - 32px);
+		max-height: calc(100vh - 32px);
+		padding: 40px 12px 12px;
+		border: 1px solid rgb(255 255 255 / 24%);
+		border-radius: 14px;
+		background: #18181b;
+		box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
+	}
+
+	.project-image-dialog::backdrop {
+		background: rgb(0 0 0 / 82%);
+	}
+
+	.project-image-dialog__close {
+		position: absolute;
+		top: 8px;
+		right: 10px;
+		width: 30px;
+		height: 30px;
+		border: 1px solid rgb(255 255 255 / 28%);
+		border-radius: 50%;
+		background: rgb(255 255 255 / 10%);
+		color: #fff;
+		font-size: 22px;
+		line-height: 1;
+		cursor: pointer;
+	}
+
+	.project-image-dialog__image {
+		display: block;
+		max-width: calc(100vw - 56px);
+		max-height: calc(100vh - 88px);
+		object-fit: contain;
 	}
 
 	.project-footer {
