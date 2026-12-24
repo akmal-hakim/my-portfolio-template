@@ -3,6 +3,5 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://akmal-hakim.github.io',
-  base: '/my-portfolio-template',
+  site: 'https://notakmal.xyz',
 });
